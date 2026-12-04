@@ -1,0 +1,929 @@
+{
+  "schema": "ncuscc-sdpa-benchmark/1",
+  "generated_utc": "2026-12-04T13:16:00Z",
+  "implementations": {
+    "baseline": "baseline:sdpa",
+    "candidate": "variants.v5_float64_qk:sdpa"
+  },
+  "protocol": {
+    "clock": "time.perf_counter_ns",
+    "warmups_per_impl": 2,
+    "repeats_per_impl": 5,
+    "order": "alternated per repetition",
+    "inputs": "fresh per measured pair, identical inside the pair",
+    "gc": "disabled across the measured region for both implementations",
+    "timed_region": "one complete operator call including allocations"
+  },
+  "cases": [
+    {
+      "case": "p_64",
+      "valid": true,
+      "shape": {
+        "B": 1,
+        "H": 4,
+        "Lq": 64,
+        "Lk": 64,
+        "D": 64,
+        "Dv": 64
+      },
+      "mask": "none",
+      "causal": false,
+      "scale": null,
+      "seed": 101,
+      "note": "",
+      "gate": {
+        "baseline": {
+          "ok": true,
+          "max_abs_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "mismatched_elements": 0,
+          "elements": 16384,
+          "warnings": 0
+        },
+        "candidate": {
+          "ok": true,
+          "max_abs_error": 2.86102294921875e-06,
+          "max_tolerance_ratio": 0.010655048284157058,
+          "mismatched_elements": 0,
+          "elements": 16384,
+          "warnings": 0
+        }
+      },
+      "warmups": 2,
+      "repeats": 5,
+      "raw_ns": {
+        "baseline": [
+          478800,
+          478200,
+          484900,
+          531000,
+          479800
+        ],
+        "candidate": [
+          296500,
+          286400,
+          298400,
+          390200,
+          297700
+        ]
+      },
+      "median_ns": {
+        "baseline": 479800.0,
+        "candidate": 297700.0
+      },
+      "min_ns": {
+        "baseline": 478200,
+        "candidate": 286400
+      },
+      "medians_ms": {
+        "baseline": 0.4798,
+        "candidate": 0.2977
+      },
+      "speedup": 1.6117,
+      "worst_tolerance_ratio_per_call": {
+        "baseline": 0.0,
+        "candidate": 0.009448502689731715
+      }
+    },
+    {
+      "case": "p_256",
+      "valid": true,
+      "shape": {
+        "B": 1,
+        "H": 4,
+        "Lq": 256,
+        "Lk": 256,
+        "D": 64,
+        "Dv": 64
+      },
+      "mask": "none",
+      "causal": false,
+      "scale": null,
+      "seed": 102,
+      "note": "",
+      "gate": {
+        "baseline": {
+          "ok": true,
+          "max_abs_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "mismatched_elements": 0,
+          "elements": 65536,
+          "warnings": 0
+        },
+        "candidate": {
+          "ok": true,
+          "max_abs_error": 8.58306884765625e-06,
+          "max_tolerance_ratio": 0.03086149892703186,
+          "mismatched_elements": 0,
+          "elements": 65536,
+          "warnings": 0
+        }
+      },
+      "warmups": 2,
+      "repeats": 5,
+      "raw_ns": {
+        "baseline": [
+          5048800,
+          5080300,
+          5585300,
+          5032300,
+          5172900
+        ],
+        "candidate": [
+          2699600,
+          2416500,
+          2671500,
+          2894900,
+          2776200
+        ]
+      },
+      "median_ns": {
+        "baseline": 5080300.0,
+        "candidate": 2699600.0
+      },
+      "min_ns": {
+        "baseline": 5032300,
+        "candidate": 2416500
+      },
+      "medians_ms": {
+        "baseline": 5.0803,
+        "candidate": 2.6996
+      },
+      "speedup": 1.8819,
+      "worst_tolerance_ratio_per_call": {
+        "baseline": 0.0,
+        "candidate": 0.02255075769329129
+      }
+    },
+    {
+      "case": "p_512",
+      "valid": true,
+      "shape": {
+        "B": 1,
+        "H": 4,
+        "Lq": 512,
+        "Lk": 512,
+        "D": 64,
+        "Dv": 64
+      },
+      "mask": "none",
+      "causal": false,
+      "scale": null,
+      "seed": 103,
+      "note": "",
+      "gate": {
+        "baseline": {
+          "ok": true,
+          "max_abs_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "mismatched_elements": 0,
+          "elements": 131072,
+          "warnings": 0
+        },
+        "candidate": {
+          "ok": true,
+          "max_abs_error": 5.245208740234375e-06,
+          "max_tolerance_ratio": 0.02541612458005265,
+          "mismatched_elements": 0,
+          "elements": 131072,
+          "warnings": 0
+        }
+      },
+      "warmups": 2,
+      "repeats": 5,
+      "raw_ns": {
+        "baseline": [
+          18112900,
+          18748300,
+          19266600,
+          18839800,
+          18882600
+        ],
+        "candidate": [
+          7006800,
+          7569200,
+          6938100,
+          7660000,
+          7213000
+        ]
+      },
+      "median_ns": {
+        "baseline": 18839800.0,
+        "candidate": 7213000.0
+      },
+      "min_ns": {
+        "baseline": 18112900,
+        "candidate": 6938100
+      },
+      "medians_ms": {
+        "baseline": 18.8398,
+        "candidate": 7.213
+      },
+      "speedup": 2.6119,
+      "worst_tolerance_ratio_per_call": {
+        "baseline": 0.0,
+        "candidate": 0.03129524290028736
+      }
+    },
+    {
+      "case": "p_1024",
+      "valid": true,
+      "shape": {
+        "B": 1,
+        "H": 4,
+        "Lq": 1024,
+        "Lk": 1024,
+        "D": 64,
+        "Dv": 64
+      },
+      "mask": "none",
+      "causal": false,
+      "scale": null,
+      "seed": 104,
+      "note": "",
+      "gate": {
+        "baseline": {
+          "ok": true,
+          "max_abs_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "mismatched_elements": 0,
+          "elements": 262144,
+          "warnings": 0
+        },
+        "candidate": {
+          "ok": true,
+          "max_abs_error": 6.67572021484375e-06,
+          "max_tolerance_ratio": 0.02985206182299157,
+          "mismatched_elements": 0,
+          "elements": 262144,
+          "warnings": 0
+        }
+      },
+      "warmups": 2,
+      "repeats": 5,
+      "raw_ns": {
+        "baseline": [
+          73331000,
+          70777600,
+          71370900,
+          77696700,
+          74070200
+        ],
+        "candidate": [
+          27341200,
+          30295000,
+          30111300,
+          28208200,
+          26500300
+        ]
+      },
+      "median_ns": {
+        "baseline": 73331000.0,
+        "candidate": 28208200.0
+      },
+      "min_ns": {
+        "baseline": 70777600,
+        "candidate": 26500300
+      },
+      "medians_ms": {
+        "baseline": 73.331,
+        "candidate": 28.2082
+      },
+      "speedup": 2.5996,
+      "worst_tolerance_ratio_per_call": {
+        "baseline": 0.0,
+        "candidate": 0.029279997856159413
+      }
+    },
+    {
+      "case": "p_256_causal",
+      "valid": true,
+      "shape": {
+        "B": 1,
+        "H": 4,
+        "Lq": 256,
+        "Lk": 256,
+        "D": 64,
+        "Dv": 64
+      },
+      "mask": "none",
+      "causal": true,
+      "scale": null,
+      "seed": 105,
+      "note": "",
+      "gate": {
+        "baseline": {
+          "ok": true,
+          "max_abs_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "mismatched_elements": 0,
+          "elements": 65536,
+          "warnings": 0
+        },
+        "candidate": {
+          "ok": true,
+          "max_abs_error": 4.291534423828125e-06,
+          "max_tolerance_ratio": 0.020232781740154273,
+          "mismatched_elements": 0,
+          "elements": 65536,
+          "warnings": 0
+        }
+      },
+      "warmups": 2,
+      "repeats": 5,
+      "raw_ns": {
+        "baseline": [
+          5504700,
+          8457800,
+          11382400,
+          7302600,
+          10961600
+        ],
+        "candidate": [
+          2602700,
+          2824500,
+          5978400,
+          3509300,
+          3145200
+        ]
+      },
+      "median_ns": {
+        "baseline": 8457800.0,
+        "candidate": 3145200.0
+      },
+      "min_ns": {
+        "baseline": 5504700,
+        "candidate": 2602700
+      },
+      "medians_ms": {
+        "baseline": 8.4578,
+        "candidate": 3.1452
+      },
+      "speedup": 2.6891,
+      "worst_tolerance_ratio_per_call": {
+        "baseline": 0.0,
+        "candidate": 0.02291791704307026
+      }
+    },
+    {
+      "case": "p_512_causal",
+      "valid": true,
+      "shape": {
+        "B": 1,
+        "H": 4,
+        "Lq": 512,
+        "Lk": 512,
+        "D": 64,
+        "Dv": 64
+      },
+      "mask": "none",
+      "causal": true,
+      "scale": null,
+      "seed": 106,
+      "note": "",
+      "gate": {
+        "baseline": {
+          "ok": true,
+          "max_abs_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "mismatched_elements": 0,
+          "elements": 131072,
+          "warnings": 0
+        },
+        "candidate": {
+          "ok": true,
+          "max_abs_error": 4.76837158203125e-06,
+          "max_tolerance_ratio": 0.020286424135506718,
+          "mismatched_elements": 0,
+          "elements": 131072,
+          "warnings": 0
+        }
+      },
+      "warmups": 2,
+      "repeats": 5,
+      "raw_ns": {
+        "baseline": [
+          29631900,
+          27167000,
+          29711400,
+          39344700,
+          26774400
+        ],
+        "candidate": [
+          11598100,
+          9944100,
+          9842200,
+          15890500,
+          15764800
+        ]
+      },
+      "median_ns": {
+        "baseline": 29631900.0,
+        "candidate": 11598100.0
+      },
+      "min_ns": {
+        "baseline": 26774400,
+        "candidate": 9842200
+      },
+      "medians_ms": {
+        "baseline": 29.6319,
+        "candidate": 11.5981
+      },
+      "speedup": 2.5549,
+      "worst_tolerance_ratio_per_call": {
+        "baseline": 0.0,
+        "candidate": 0.02472758457445227
+      }
+    },
+    {
+      "case": "p_1024_causal",
+      "valid": true,
+      "shape": {
+        "B": 1,
+        "H": 4,
+        "Lq": 1024,
+        "Lk": 1024,
+        "D": 64,
+        "Dv": 64
+      },
+      "mask": "none",
+      "causal": true,
+      "scale": null,
+      "seed": 107,
+      "note": "",
+      "gate": {
+        "baseline": {
+          "ok": true,
+          "max_abs_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "mismatched_elements": 0,
+          "elements": 262144,
+          "warnings": 0
+        },
+        "candidate": {
+          "ok": true,
+          "max_abs_error": 6.67572021484375e-06,
+          "max_tolerance_ratio": 0.0217659921524525,
+          "mismatched_elements": 0,
+          "elements": 262144,
+          "warnings": 0
+        }
+      },
+      "warmups": 2,
+      "repeats": 5,
+      "raw_ns": {
+        "baseline": [
+          138360100,
+          126790300,
+          114800800,
+          116117400,
+          145623600
+        ],
+        "candidate": [
+          31609000,
+          39316500,
+          27821700,
+          27891100,
+          30926100
+        ]
+      },
+      "median_ns": {
+        "baseline": 126790300.0,
+        "candidate": 30926100.0
+      },
+      "min_ns": {
+        "baseline": 114800800,
+        "candidate": 27821700
+      },
+      "medians_ms": {
+        "baseline": 126.7903,
+        "candidate": 30.9261
+      },
+      "speedup": 4.0998,
+      "worst_tolerance_ratio_per_call": {
+        "baseline": 0.0,
+        "candidate": 0.028879696026816202
+      }
+    },
+    {
+      "case": "p_512x1024_causal",
+      "valid": true,
+      "shape": {
+        "B": 1,
+        "H": 4,
+        "Lq": 512,
+        "Lk": 1024,
+        "D": 64,
+        "Dv": 64
+      },
+      "mask": "none",
+      "causal": true,
+      "scale": null,
+      "seed": 108,
+      "note": "non-square",
+      "gate": {
+        "baseline": {
+          "ok": true,
+          "max_abs_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "mismatched_elements": 0,
+          "elements": 131072,
+          "warnings": 0
+        },
+        "candidate": {
+          "ok": true,
+          "max_abs_error": 5.7220458984375e-06,
+          "max_tolerance_ratio": 0.021390486360986345,
+          "mismatched_elements": 0,
+          "elements": 131072,
+          "warnings": 0
+        }
+      },
+      "warmups": 2,
+      "repeats": 5,
+      "raw_ns": {
+        "baseline": [
+          54334400,
+          56235200,
+          70604500,
+          56657300,
+          75733400
+        ],
+        "candidate": [
+          8062600,
+          9124000,
+          11217100,
+          10357400,
+          17590400
+        ]
+      },
+      "median_ns": {
+        "baseline": 56657300.0,
+        "candidate": 10357400.0
+      },
+      "min_ns": {
+        "baseline": 54334400,
+        "candidate": 8062600
+      },
+      "medians_ms": {
+        "baseline": 56.6573,
+        "candidate": 10.3574
+      },
+      "speedup": 5.4702,
+      "worst_tolerance_ratio_per_call": {
+        "baseline": 0.0,
+        "candidate": 0.02811883200878624
+      }
+    },
+    {
+      "case": "p_256_boolmask",
+      "valid": true,
+      "shape": {
+        "B": 1,
+        "H": 4,
+        "Lq": 256,
+        "Lk": 256,
+        "D": 32,
+        "Dv": 32
+      },
+      "mask": "bool",
+      "causal": false,
+      "scale": null,
+      "seed": 109,
+      "note": "",
+      "gate": {
+        "baseline": {
+          "ok": true,
+          "max_abs_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "mismatched_elements": 0,
+          "elements": 32768,
+          "warnings": 0
+        },
+        "candidate": {
+          "ok": true,
+          "max_abs_error": 3.814697265625e-06,
+          "max_tolerance_ratio": 0.013693917442595054,
+          "mismatched_elements": 0,
+          "elements": 32768,
+          "warnings": 0
+        }
+      },
+      "warmups": 2,
+      "repeats": 5,
+      "raw_ns": {
+        "baseline": [
+          7579800,
+          6824800,
+          7139400,
+          8157000,
+          12995900
+        ],
+        "candidate": [
+          3665300,
+          3048300,
+          3518100,
+          4194300,
+          4768600
+        ]
+      },
+      "median_ns": {
+        "baseline": 7579800.0,
+        "candidate": 3665300.0
+      },
+      "min_ns": {
+        "baseline": 6824800,
+        "candidate": 3048300
+      },
+      "medians_ms": {
+        "baseline": 7.5798,
+        "candidate": 3.6653
+      },
+      "speedup": 2.068,
+      "worst_tolerance_ratio_per_call": {
+        "baseline": 0.0,
+        "candidate": 0.019429179679540734
+      }
+    },
+    {
+      "case": "p_1024_floatmask",
+      "valid": true,
+      "shape": {
+        "B": 1,
+        "H": 1,
+        "Lq": 1024,
+        "Lk": 1024,
+        "D": 64,
+        "Dv": 64
+      },
+      "mask": "float",
+      "causal": false,
+      "scale": null,
+      "seed": 110,
+      "note": "",
+      "gate": {
+        "baseline": {
+          "ok": true,
+          "max_abs_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "mismatched_elements": 0,
+          "elements": 65536,
+          "warnings": 0
+        },
+        "candidate": {
+          "ok": true,
+          "max_abs_error": 6.318092346191406e-06,
+          "max_tolerance_ratio": 0.031147730671693456,
+          "mismatched_elements": 0,
+          "elements": 65536,
+          "warnings": 0
+        }
+      },
+      "warmups": 2,
+      "repeats": 5,
+      "raw_ns": {
+        "baseline": [
+          36794100,
+          58296000,
+          51412000,
+          36617200,
+          50419000
+        ],
+        "candidate": [
+          10681900,
+          16895900,
+          11888400,
+          12219600,
+          11756600
+        ]
+      },
+      "median_ns": {
+        "baseline": 50419000.0,
+        "candidate": 11888400.0
+      },
+      "min_ns": {
+        "baseline": 36617200,
+        "candidate": 10681900
+      },
+      "medians_ms": {
+        "baseline": 50.419,
+        "candidate": 11.8884
+      },
+      "speedup": 4.241,
+      "worst_tolerance_ratio_per_call": {
+        "baseline": 0.0,
+        "candidate": 0.03776863898462256
+      }
+    },
+    {
+      "case": "p_b2_h4_512",
+      "valid": true,
+      "shape": {
+        "B": 2,
+        "H": 4,
+        "Lq": 512,
+        "Lk": 512,
+        "D": 64,
+        "Dv": 64
+      },
+      "mask": "none",
+      "causal": false,
+      "scale": null,
+      "seed": 111,
+      "note": "",
+      "gate": {
+        "baseline": {
+          "ok": true,
+          "max_abs_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "mismatched_elements": 0,
+          "elements": 262144,
+          "warnings": 0
+        },
+        "candidate": {
+          "ok": true,
+          "max_abs_error": 5.7220458984375e-06,
+          "max_tolerance_ratio": 0.024232013235779296,
+          "mismatched_elements": 0,
+          "elements": 262144,
+          "warnings": 0
+        }
+      },
+      "warmups": 2,
+      "repeats": 5,
+      "raw_ns": {
+        "baseline": [
+          64727000,
+          71099800,
+          58409900,
+          52050300,
+          52940900
+        ],
+        "candidate": [
+          23126600,
+          29119900,
+          20031200,
+          24792300,
+          25917800
+        ]
+      },
+      "median_ns": {
+        "baseline": 58409900.0,
+        "candidate": 24792300.0
+      },
+      "min_ns": {
+        "baseline": 52050300,
+        "candidate": 20031200
+      },
+      "medians_ms": {
+        "baseline": 58.4099,
+        "candidate": 24.7923
+      },
+      "speedup": 2.356,
+      "worst_tolerance_ratio_per_call": {
+        "baseline": 0.0,
+        "candidate": 0.03471267254193735
+      }
+    },
+    {
+      "case": "p_d32_1024",
+      "valid": true,
+      "shape": {
+        "B": 1,
+        "H": 4,
+        "Lq": 1024,
+        "Lk": 1024,
+        "D": 32,
+        "Dv": 32
+      },
+      "mask": "none",
+      "causal": false,
+      "scale": null,
+      "seed": 112,
+      "note": "",
+      "gate": {
+        "baseline": {
+          "ok": true,
+          "max_abs_error": 0.0,
+          "max_tolerance_ratio": 0.0,
+          "mismatched_elements": 0,
+          "elements": 131072,
+          "warnings": 0
+        },
+        "candidate": {
+          "ok": true,
+          "max_abs_error": 7.659196853637695e-06,
+          "max_tolerance_ratio": 0.02410987052396371,
+          "mismatched_elements": 0,
+          "elements": 131072,
+          "warnings": 0
+        }
+      },
+      "warmups": 2,
+      "repeats": 5,
+      "raw_ns": {
+        "baseline": [
+          116147600,
+          106169300,
+          107626000,
+          137380000,
+          123691800
+        ],
+        "candidate": [
+          32602500,
+          39677600,
+          30536400,
+          38325900,
+          37910400
+        ]
+      },
+      "median_ns": {
+        "baseline": 116147600.0,
+        "candidate": 37910400.0
+      },
+      "min_ns": {
+        "baseline": 106169300,
+        "candidate": 30536400
+      },
+      "medians_ms": {
+        "baseline": 116.1476,
+        "candidate": 37.9104
+      },
+      "speedup": 3.0637,
+      "worst_tolerance_ratio_per_call": {
+        "baseline": 0.0,
+        "candidate": 0.030505643190263033
+      }
+    }
+  ],
+  "summary": {
+    "cases_total": 12,
+    "cases_valid": 12,
+    "geomean_speedup": 2.766374083009709,
+    "median_speedup": 2.60575,
+    "min_speedup": 1.6117,
+    "max_speedup": 5.4702
+  },
+  "device": {
+    "device_label": "Lenovo-i5-1155G7",
+    "cpu": {
+      "model": "11th Gen Intel(R) Core(TM) i5-1155G7 @ 2.50GHz",
+      "architecture": "AMD64",
+      "physical_cores": 4,
+      "logical_threads": 8,
+      "max_clock_mhz": null,
+      "ram_gb": 15.79
+    },
+    "os": {
+      "system": "Windows",
+      "release": "10",
+      "version": "10.0.26300",
+      "platform": "Windows-10-10.0.26300-SP0"
+    },
+    "software": {
+      "python": "3.11.6",
+      "python_implementation": "CPython",
+      "numpy": "2.4.6",
+      "blas": {
+        "name": "scipy-openblas",
+        "version": "0.3.31.188.0",
+        "openblas_configuration": "OpenBLAS 0.3.31.188.0  USE64BITINT DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=24",
+        "detection": "pkgconfig",
+        "cpu_features_used": [
+          "AVX",
+          "AVX2",
+          "AVX512BITALG",
+          "AVX512BW",
+          "AVX512CD",
+          "AVX512DQ",
+          "AVX512F",
+          "AVX512IFMA",
+          "AVX512VBMI",
+          "AVX512VBMI2",
+          "AVX512VL",
+          "AVX512VNNI"
+        ]
+      }
+    },
+    "threading": {
+      "requested_threads": 4,
+      "affinity": null,
+      "env": {
+        "OMP_NUM_THREADS": "4",
+        "MKL_NUM_THREADS": "4",
+        "OPENBLAS_NUM_THREADS": "4",
+        "VECLIB_MAXIMUM_THREADS": "4",
+        "NUMEXPR_NUM_THREADS": "4",
+        "MKL_CBWR": null
+      }
+    },
+    "power": {
+      "declared_mode": "balanced",
+      "declared_source": "ac",
+      "detected_source": "ac",
+      "battery_percent": 100
+    },
+    "environment": "native",
+    "cwd": "D:\\\u79d1\u7814\u9879\u76ee\\ASC\u9009\u62d4\\submission"
+  }
+}

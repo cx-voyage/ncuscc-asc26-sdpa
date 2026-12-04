@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# environments
+.venv/
+venv/
+
+# editor / OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+
+# report build intermediates
+report/_preview.png
+
+# scratch
+.tools/

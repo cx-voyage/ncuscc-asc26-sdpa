@@ -192,7 +192,7 @@ stage timed in isolation on <code>B·H = 4, Lq = Lk = 1024, D = 64</code>
 <table>
 <caption class="cap">Table 1. Stage profile at L = 1024, D = 64, four heads. Times are medians of repeated runs of a single stage; they do not sum exactly to the end-to-end time because of allocation and dispatch overhead.</caption>
 <tr><th>stage</th><th>baseline (float64)</th><th>float32 equivalent</th><th>note</th></tr>
-<tr><td><code>QKᵀ</code></td><td class="n">1.07 GFLOP, dgemm</td><td class="n">0.54 GFLOP, sgemm</td><td>sgemm ≈ 2× the throughput</td></tr>
+<tr><td><code>QKᵀ</code></td><td class="n">0.54 GFLOP, dgemm</td><td class="n">0.54 GFLOP, sgemm</td><td>same work; sgemm ≈ 2× the throughput</td></tr>
 <tr><td><code>row max</code></td><td class="n">2.1 ms</td><td class="n">0.9 ms</td><td>one pass over 32 MiB / 16 MiB</td></tr>
 <tr><td><code>subtract max</code></td><td class="n">2.4 ms + copy</td><td class="n">2.0 ms</td><td>baseline allocates a new array</td></tr>
 <tr><td><code>exp</code></td><td class="n">11.2 ms</td><td class="n">3.5 ms</td><td>transcendental, not BLAS</td></tr>

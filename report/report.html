@@ -306,8 +306,11 @@ call.</p>
     finish(block, v[:, :, :k1, :], out=out[:, :, i0:i1, :])</code></pre>
 <p>Both products shrink, not just the softmax: the score block is
 <code>(128 × k1 × D)</code> and the output block is <code>(128 × k1)·(k1 × Dv)</code>.
-When <code>Lq ≤ Lk</code> every block is entirely below the diagonal and the
-mask disappears entirely — which is why the 512×1024 case reaches 5.46×. Block
+The mask is needed only inside blocks that straddle the diagonal; a block that
+lies entirely below it skips the mask. More importantly, when <code>Lq &lt; Lk</code>
+the keys past row <code>Lq−1</code> can never be attended at all: for
+512×1024 the candidate computes 31 % of the score matrix while the baseline
+computes 100 %, and that is where the 5.46× comes from. Block
 size 128 was chosen by sweeping 16…1024; 64–256 are equivalent within noise and
 128 balances wasted work in the diagonal block against BLAS efficiency. The
 result is bit-identical to masking the full matrix, because the skipped terms
@@ -430,7 +433,7 @@ float32 has ≥ 2 decimal digits of spare accuracy relative to the tolerance.
 <p>Correctness: 35/35 cases pass, worst error 0.0055 of the tolerance
 (<code>results/check.json</code>). The smallest win, 1.49× at 64×64×64, is
 discussed in section 8; the largest, 5.46×, combines the float32 pipeline with
-the causal block skipping that removes the masked half of a 512×1024 call.</p>
+causal block skipping that leaves 69 % of a 512×1024 score matrix uncomputed.</p>
 
 <h3>6.2 Single thread</h3>
 <p>At <code>--threads 1</code> the geomean is 2.51× (range 1.24×–4.77×). The

@@ -214,9 +214,11 @@ Two details matter:
 
 * **both** products shrink, not just the softmax: the `QK^T` block is
   `(block × k1 × D)` and the `P@V` block is `(block × k1) @ (k1 × Dv)`;
-* the mask is only needed for blocks that straddle the diagonal. When
-  `Lq <= Lk` every block is entirely below it, so the mask disappears entirely —
-  that is why the non-square `512×1024` case reaches 4.9×.
+* the mask is only needed for blocks that straddle the diagonal; a block
+  entirely below it skips the mask. The bigger effect is that when `Lq < Lk`
+  the keys past row `Lq-1` can never be attended at all: for 512×1024 the
+  candidate computes only 31 % of the score matrix while the baseline computes
+  100 %, which is where the 5.46× comes from.
 
 Block size 128 was chosen by sweeping 16…1024 on the three causal performance
 cases (`experiments/scratch_causal_block.py`); 64–256 are equivalent within

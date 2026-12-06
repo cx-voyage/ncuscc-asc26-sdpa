@@ -84,8 +84,9 @@ def t(label, fn):
 row_max = scores64.max(axis=-1, keepdims=True)
 s32 = np.empty(scores64.shape, dtype=np.float32)
 np.subtract(scores64, row_max, out=s32, casting="unsafe")   # 真实流程里 exp 的输入 <= 0
+s32buf = np.empty_like(s32)                                  # 反复测试用，避免 exp 叠乘
 t("exp(float64) 新建", lambda: np.exp(scores64))
-t("exp(float32) 原地", lambda: np.exp(s32, out=s32))
+t("exp(float32) 原地", lambda: np.exp(s32, out=s32buf))
 t("减法到新数组（临时+转换）", lambda: (scores64 - row_max).astype(np.float32))
 t("减法融合写 float32", lambda: np.subtract(scores64, row_max, out=s32, casting="unsafe"))
 t("纯拷贝 33.6 MB", lambda: np.copyto(s32, scores64, casting="unsafe"))

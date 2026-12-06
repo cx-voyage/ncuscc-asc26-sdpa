@@ -196,7 +196,7 @@ stage timed in isolation on <code>B·H = 4, Lq = Lk = 1024, D = 64</code>
 <tr><td><code>row max</code></td><td class="n">2.1 ms</td><td class="n">0.9 ms</td><td>one pass over 32 MiB / 16 MiB</td></tr>
 <tr><td><code>subtract max</code></td><td class="n">2.4 ms + copy</td><td class="n">2.0 ms</td><td>baseline allocates a new array</td></tr>
 <tr><td><code>exp</code></td><td class="n">11.2 ms</td><td class="n">3.5 ms</td><td>transcendental, not BLAS</td></tr>
-<tr><td><code>row sum</code></td><td class="n">1.9 ms</td><td class="n">1.9 ms</td><td>memory bound in both</td></tr>
+<tr><td><code>row sum</code></td><td class="n">3.3 ms</td><td class="n">1.9 ms</td><td>reads 32 / 16 MiB; ~1.8× faster</td></tr>
 <tr><td><code>divide by sum</code></td><td class="n">3.0 ms</td><td class="n">1.5 ms</td><td>full <code>Lq·Lk</code> pass</td></tr>
 <tr><td><code>PV</code></td><td class="n">1.8 ms</td><td class="n">1.8 ms</td><td>smaller operand, Dv = 64</td></tr>
 <tr><td>dtype conversion</td><td class="n">3 copies of q, k, v</td><td class="n">none</td><td>plus a float64 result</td></tr>

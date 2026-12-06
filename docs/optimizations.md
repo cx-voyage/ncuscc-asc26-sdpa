@@ -30,7 +30,7 @@ softmax elements. Measured stage by stage (`experiments/profile_stages.py`):
 | `QK^T` GEMM | 0.54 GFLOP, dgemm | 0.54 GFLOP, sgemm, ≈2× faster |
 | `exp` over 4 Mi elements | 11.2 ms | 3.5 ms |
 | row max | 2.1 ms | 0.9 ms |
-| row sum | 1.9 ms | 1.9 ms |
+| row sum | 3.3 ms | 1.9 ms |
 | `P@V` GEMM | same FLOPs, dgemm | sgemm |
 | conversions | q, k, v → float64 (3 copies), result → float32 | none |
 

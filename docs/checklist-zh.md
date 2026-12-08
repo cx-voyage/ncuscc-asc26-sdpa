@@ -12,7 +12,8 @@
 | 原始数据 | `submission/results/*.json`（含全部原始计时样本） | ✅ |
 | 英文 PDF 报告（含 AI 使用章节） | `submission/report/report.pdf`（15 页） | ✅ |
 | 报告源码 | `submission/report/report.html` | ✅ |
-| git 仓库 | `submission/.git`（3 个 commit，作者 谢承轩） | ✅ |
+| git 仓库 | `submission/.git`（12 个 commit，作者 谢承轩） | ✅ |
+| 远程仓库（公开） | https://github.com/cx-voyage/ncuscc-asc26-sdpa | ✅ |
 | 技术说明 | `docs/optimizations.md` | ✅ |
 | 中文答辩包 | `docs/oral-defense-zh.md` | ✅ |
 | 自己动手的任务单 | `docs/exercise-zh.md` | ✅ |
@@ -61,7 +62,7 @@ cd D:\科研项目\ASC选拔\submission
 2. 安装 Git for Windows（官网下载，约 60 MB）；
 3. 用仓库里的 `experiments/pdf_text.py` 之外的只读方式：`..\.venv\Scripts\python.exe -m dulwich log`（dulwich 留在了 venv 里）。
 
-## 五、时间安排（剩余 5 天）
+## 五、时间安排（截止 2026-12-09 20:00）
 
 | 日期 | 任务 |
 |---|---|

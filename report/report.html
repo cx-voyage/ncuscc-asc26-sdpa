@@ -4,65 +4,242 @@
 <meta charset="utf-8">
 <title>Fast CPU Scaled Dot-Product Attention in NumPy</title>
 <style>
-  @page { size: A4; margin: 18mm 16mm 16mm 16mm; }
-  html { font-size: 10.2pt; }
+  @page {
+    size: A4;
+    margin: 20mm 18mm 18mm 18mm;
+    @top-left {
+      content: "NCUSCC / ASC 2026 · Problem 1";
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 7.4pt; letter-spacing: .09em; color: #7c8b99;
+      text-transform: uppercase;
+    }
+    @top-right {
+      content: "SDPA on CPU";
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 7.4pt; letter-spacing: .09em; color: #7c8b99;
+      text-transform: uppercase;
+    }
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 7.8pt; color: #6f7f8d;
+    }
+  }
+  @page:first {
+    @top-left { content: none; }
+    @top-right { content: none; }
+    @bottom-center { content: none; }
+  }
+  html { font-size: 10.4pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body {
-    font-family: "DejaVu Serif", Georgia, "Times New Roman", serif;
-    line-height: 1.38; color: #1a1a1a; margin: 0;
-    text-align: justify; hyphens: auto;
+    font-family: "Cambria", "Charter", Georgia, "Times New Roman", serif;
+    line-height: 1.5; color: #20252a; margin: 0;
+    text-align: justify; hyphens: auto; font-kerning: normal;
   }
-  h1, h2, h3, h4 { font-family: "DejaVu Sans", "Microsoft YaHei", Helvetica, Arial, sans-serif; color: #15324f; }
-  h1 { font-size: 1.55rem; margin: 0 0 .2em; line-height: 1.2; }
-  h2 { font-size: 1.12rem; margin: 1.35em 0 .35em; border-bottom: 1.2px solid #c9d6e2; padding-bottom: .12em; page-break-after: avoid; }
-  h3 { font-size: .98rem; margin: 1.0em 0 .25em; page-break-after: avoid; }
-  p { margin: .42em 0; }
-  ul, ol { margin: .35em 0 .55em 1.15em; padding: 0; }
-  li { margin: .16em 0; }
-  code, pre { font-family: "DejaVu Sans Mono", Consolas, monospace; }
-  code { font-size: .86em; background: #f2f5f8; padding: 0 .18em; border-radius: 2px; }
+  h1, h2, h3, h4 {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #12324d; font-weight: 600;
+  }
+  h2 {
+    font-size: 1.28rem; margin: 1.8em 0 .5em; padding-bottom: .18em;
+    border-bottom: 1.5px solid #c3d1dd;
+    page-break-after: avoid; break-after: avoid;
+  }
+  h3 {
+    font-size: 1.02rem; margin: 1.2em 0 .3em; color: #1c3d5b;
+    page-break-after: avoid; break-after: avoid;
+  }
+  p { margin: 0 0 .62em; orphans: 3; widows: 3; }
+  ul, ol { margin: .4em 0 .8em 1.2em; padding: 0; }
+  li { margin: .2em 0; }
+  li::marker { color: #2f6f9f; }
+  code, pre {
+    font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
+  }
+  code {
+    font-size: .84em; background: #eef3f7; color: #193a56;
+    padding: .08em .28em; border-radius: 3px;
+  }
   pre {
-    font-size: .78rem; line-height: 1.28; background: #f6f8fa; border: 1px solid #dde4ea;
-    border-left: 3px solid #3b6ea5; padding: .5em .65em; margin: .5em 0 .6em;
-    white-space: pre-wrap; page-break-inside: avoid;
+    font-size: .77rem; line-height: 1.45; background: #f7f9fb;
+    border: 1px solid #dbe3ea; border-left: 4px solid #2f6f9f;
+    border-radius: 4px; padding: .7em .85em; margin: .7em 0 .9em;
+    white-space: pre-wrap; page-break-inside: avoid; break-inside: avoid;
   }
-  pre code { background: none; padding: 0; font-size: inherit; }
-  table { border-collapse: collapse; width: 100%; font-size: .78rem; margin: .5em 0 .7em; page-break-inside: avoid; }
-  th, td { border: 1px solid #ccd6df; padding: .18em .35em; }
-  th { background: #eaf0f6; font-family: "DejaVu Sans", "Microsoft YaHei", sans-serif; font-weight: 600; text-align: left; }
+  pre code { background: none; color: inherit; padding: 0; border-radius: 0; font-size: inherit; }
+  table {
+    width: 100%; border-collapse: collapse; font-size: .78rem; line-height: 1.35;
+    margin: .55em 0 1em; page-break-inside: avoid; break-inside: avoid;
+  }
+  caption {
+    caption-side: top; text-align: left; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: .74rem; line-height: 1.4; color: #4b5d6e; margin: 0 0 .4em;
+  }
+  th, td { padding: .3em .45em; vertical-align: top; }
+  tr:first-child th {
+    background: #edf3f8; border-top: 2px solid #12324d; border-bottom: 1px solid #12324d;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-weight: 600; text-align: left;
+  }
+  tr:not(:first-child) td { border-bottom: 1px solid #e1e8ef; }
+  tr:nth-child(even) td { background: #fafcfe; }
+  tr:last-child td, tr:last-child th { border-bottom: 1.5px solid #b9c9d8; }
+  th { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
   td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
-  caption, .cap { caption-side: top; font-size: .76rem; color: #445; text-align: left; margin-bottom: .2em; font-family: "DejaVu Sans", "Microsoft YaHei", sans-serif; }
-  .cover { border-top: 6px solid #15324f; padding-top: 10mm; margin-bottom: 8mm; }
-  .sub { font-family: "DejaVu Sans", "Microsoft YaHei", sans-serif; font-size: 1.02rem; color: #3b6ea5; margin: .1em 0 .8em; }
-  .meta { font-family: "DejaVu Sans", "Microsoft YaHei", sans-serif; font-size: .8rem; color: #444; }
-  .meta td { border: none; padding: .1em .8em .1em 0; }
-  .abstract { background: #f4f7fa; border: 1px solid #d7e2ec; padding: .7em .85em; margin: .8em 0; font-size: .92rem; }
-  .key { border-left: 3px solid #2f8f5b; background: #f2f8f4; padding: .45em .7em; margin: .6em 0; }
-  .warn { border-left: 3px solid #b4552f; background: #fbf4f0; padding: .45em .7em; margin: .6em 0; }
-  .small { font-size: .8rem; color: #555; }
-  figure { margin: .7em 0; page-break-inside: avoid; }
-  figure img { width: 100%; }
-  .pb { page-break-before: always; }
-  .toc td { border: none; padding: .12em 0; font-size: .85rem; }
-  .toc td:last-child { text-align: right; color: #666; }
-  a { color: #1f4f7a; text-decoration: none; }
+  table.compact { font-size: .74rem; line-height: 1.28; break-inside: auto; }
+  table.compact th, table.compact td { padding: .22em .4em; }
+  table.compact caption { font-size: .71rem; line-height: 1.32; }
+  table.compact thead { display: table-header-group; }
+  table.compact tr { break-inside: avoid; }
+  .cap {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: .74rem; line-height: 1.4; color: #4b5d6e; text-align: left; margin: .45em 0 0;
+  }
+  .cover {
+    min-height: 245mm; display: flex; flex-direction: column; justify-content: space-between;
+    padding-top: 6mm; page-break-after: always; break-after: page;
+  }
+  .cover-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    border-top: 7px solid #12324d; padding-top: 7mm;
+  }
+  .kicker {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: #6f7f8d;
+  }
+  .problem-label {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: .7rem; letter-spacing: .06em; color: #2f6f9f;
+    border: 1px solid #c3d1dd; border-radius: 999px; padding: .35em .75em; white-space: nowrap;
+  }
+  .cover h1 {
+    font-size: 2.15rem; line-height: 1.14; letter-spacing: -.015em;
+    margin: 14mm 0 5mm; max-width: 170mm;
+  }
+  .cover h1 .accent { color: #2f6f9f; }
+  .cover .sub {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.02rem; line-height: 1.45; color: #4b5d6e; max-width: 150mm; margin: 0 0 8mm;
+  }
+  .cover-rule { width: 30mm; height: 3px; background: #2f6f9f; margin: 0 0 9mm; }
+  .cover-results {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid #dbe3ea; border-bottom: 1px solid #dbe3ea; margin: 0 0 9mm;
+  }
+  .cover-results > div { padding: 4mm 4mm 4mm 0; }
+  .cover-results .num {
+    display: block; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.55rem; font-weight: 600; line-height: 1.1; color: #12324d;
+  }
+  .cover-results .lbl {
+    display: block; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: #6f7f8d; margin-top: .35em;
+  }
+  .cover-thesis {
+    display: grid; grid-template-columns: 27mm 1fr; gap: 6mm;
+    align-items: start; border-left: 3px solid #2f6f9f; padding-left: 5mm;
+  }
+  .thesis-label {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: .67rem; letter-spacing: .08em; text-transform: uppercase;
+    color: #6f7f8d; padding-top: .32em;
+  }
+  .cover-thesis p {
+    margin: 0; font-size: .93rem; line-height: 1.55;
+    color: #354a5e; max-width: 135mm;
+  }
+  .meta {
+    border: none; width: 100%; margin: 0;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: .79rem; line-height: 1.45;
+  }
+  .meta tr td {
+    border: none !important; background: transparent !important;
+    padding: .22em .8em .22em 0;
+  }
+  .meta td:first-child {
+    width: 27mm; color: #6f7f8d; text-transform: uppercase;
+    font-size: .67rem; letter-spacing: .06em; padding-top: .3em; white-space: nowrap;
+  }
+  .cover-foot {
+    border-top: 1px solid #dbe3ea; padding-top: 3mm; color: #7c8b99;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: .73rem;
+  }
+  .abstract {
+    background: #f5f8fb; border: 1px solid #dbe3ea; border-left: 4px solid #2f6f9f;
+    border-radius: 4px; padding: .9em 1.1em; margin: .2em 0 1.4em;
+    font-size: .94rem; line-height: 1.5;
+  }
+  .abstract b { color: #12324d; }
+  h2.unnumbered {
+    border-bottom: none; padding-bottom: 0; margin: .2em 0 .5em; font-size: 1.15rem;
+  }
+  .toc { margin: .2em 0 1.2em; }
+  .toc-row {
+    display: grid; grid-template-columns: 2.1em 1fr 2.8em; align-items: baseline; gap: .5em;
+    padding: .26em 0; border-bottom: 1px solid #eef2f6;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: .86rem; line-height: 1.35;
+  }
+  .toc-row:last-child { border-bottom: none; }
+  .toc-num { color: #2f6f9f; font-weight: 600; font-size: .8rem; }
+  .toc-title { color: #26384a; }
+  .toc-page { text-align: right; color: #6f7f8d; font-variant-numeric: tabular-nums; }
+  .key {
+    border-left: 4px solid #2f8f5b; background: #f3f9f5;
+    border-radius: 0 4px 4px 0; padding: .7em .9em; margin: .8em 0; font-size: .95rem;
+  }
+  .warn {
+    border-left: 4px solid #b4552f; background: #fbf4f0;
+    border-radius: 0 4px 4px 0; padding: .7em .9em; margin: .8em 0; font-size: .95rem;
+  }
+  .small { font-size: .78rem; color: #5b6b7c; }
+  figure { margin: 1em 0 1.1em; page-break-inside: avoid; break-inside: avoid; }
+  figure img {
+    display: block; width: 100%; max-width: 158mm; margin: 0 auto;
+    border: 1px solid #e1e8ef; border-radius: 3px; background: #fff; padding: .35em;
+  }
+  figure .cap { margin-top: .5em; }
+  .pb { page-break-before: always; break-before: page; }
+  a { color: #1f5f8b; text-decoration: none; }
 </style>
 </head>
 <body>
 
-<div class="cover">
-  <h1>Making CPU Scaled Dot-Product Attention<br>Two and a Half Times Faster — Without Losing Correctness</h1>
-  <div class="sub">NCUSCC / ASC 2026 team selection · Problem 1</div>
-  <table class="meta">
-    <tr><td>Author</td><td>Xie Chengxuan (谢承轩)</td></tr>
-    <tr><td>Affiliation</td><td>Nanchang University · Jiluan College · 26th Comprehensive Experimental Class (2026 cohort)</td></tr>
-    <tr><td>Date</td><td>4 December 2026</td></tr>
-    <tr><td>Machine</td><td>Lenovo i5-1155G7 (4 cores / 8 threads, AVX2), 15.8 GB RAM, Windows 10 26300</td></tr>
-    <tr><td>Software</td><td>Python 3.11.6, NumPy 2.4.6, scipy-openblas 0.3.31</td></tr>
-    <tr><td>Deliverable</td><td>Code, harness, raw measurements and this report</td></tr>
-  </table>
-</div>
+<section class="cover">
+  <div class="cover-top">
+    <div class="kicker">NCUSCC / ASC 2026 · Team Selection</div>
+    <div class="problem-label">Problem 1 · SDPA on CPU</div>
+  </div>
 
-<p class="abstract">
+  <div>
+    <h1>Making CPU Scaled Dot-Product Attention<br><span class="accent">Two and a Half Times Faster</span><br>— Without Losing Correctness</h1>
+    <div class="sub">An optimised NumPy implementation, with raw measurements and independent verification</div>
+    <div class="cover-rule"></div>
+    <div class="cover-results">
+      <div><span class="num">2.53×</span><span class="lbl">geomean speedup</span></div>
+      <div><span class="num">35/35</span><span class="lbl">correctness cases</span></div>
+      <div><span class="num">0/1400</span><span class="lbl">adversarial failures</span></div>
+    </div>
+    <div class="cover-thesis">
+      <div class="thesis-label">The thesis</div>
+      <p>Correctness is a numerical-design constraint, not a test at the end: keep float64 only until the row maximum has been removed, then let float32 do the rest.</p>
+    </div>
+  </div>
+
+  <div>
+    <table class="meta">
+      <tr><td>Author</td><td>Xie Chengxuan (谢承轩)</td></tr>
+      <tr><td>Affiliation</td><td>Nanchang University · Jiluan College · 26th Comprehensive Experimental Class (2026 cohort)</td></tr>
+      <tr><td>Date</td><td>9 December 2026</td></tr>
+      <tr><td>Machine</td><td>Lenovo i5-1155G7 (4 cores / 8 threads, AVX2), 15.8 GB RAM, Windows 10 26300</td></tr>
+      <tr><td>Software</td><td>Python 3.11.6, NumPy 2.4.6, scipy-openblas 0.3.31</td></tr>
+      <tr><td>Deliverable</td><td>Code, harness, raw measurements and this report</td></tr>
+    </table>
+    <div class="cover-foot">Code · harness · raw measurements · this report</div>
+  </div>
+</section>
+
+<section class="frontmatter">
+<div class="abstract">
 <b>Abstract.</b> The task is to optimise a NumPy implementation of scaled dot-product
 attention on a CPU, judged on correctness (40 %), reasoning (30 %) and an
 AI-free oral defence (30 %). The designated baseline runs the whole operator
@@ -78,25 +255,25 @@ over 12 shapes (1.49×–5.46×), zero failures in 1 400 adversarial trials with
 111× of tolerance headroom, and 35/35 correctness cases. The report also
 documents four optimisations that were measured and <i>removed</i> because they
 did not help.
-</p>
+</div>
 
-<div class="pb"></div>
-<h2 style="border-bottom:none; margin-top:0">Contents</h2>
-<table class="toc">
-  <tr><td>1. Problem, constraints and what counts as a win</td><td>3</td></tr>
-  <tr><td>2. Measurement methodology</td><td>4</td></tr>
-  <tr><td>3. Where the baseline spends its time</td><td>4</td></tr>
-  <tr><td>4. The optimisation, piece by piece</td><td>6</td></tr>
-  <tr><td>5. Numerical analysis: why float32 is not enough</td><td>8</td></tr>
-  <tr><td>6. Results</td><td>10</td></tr>
-  <tr><td>7. Negative results</td><td>12</td></tr>
-  <tr><td>8. Limitations and threats to validity</td><td>12</td></tr>
-  <tr><td>9. AI use and independent verification</td><td>13</td></tr>
-  <tr><td>10. Reproduction</td><td>14</td></tr>
-  <tr><td>A. Case inventory</td><td>15</td></tr>
-</table>
+<h2 class="unnumbered">Contents</h2>
+<div class="toc">
+  <div class="toc-row"><span class="toc-num">1</span><span class="toc-title">Problem, constraints and what counts as a win</span><span class="toc-page">2</span></div>
+  <div class="toc-row"><span class="toc-num">2</span><span class="toc-title">Measurement methodology</span><span class="toc-page">3</span></div>
+  <div class="toc-row"><span class="toc-num">3</span><span class="toc-title">Where the baseline spends its time</span><span class="toc-page">4</span></div>
+  <div class="toc-row"><span class="toc-num">4</span><span class="toc-title">The optimisation, piece by piece</span><span class="toc-page">4</span></div>
+  <div class="toc-row"><span class="toc-num">5</span><span class="toc-title">Numerical analysis: why float32 is not enough</span><span class="toc-page">6</span></div>
+  <div class="toc-row"><span class="toc-num">6</span><span class="toc-title">Results</span><span class="toc-page">8</span></div>
+  <div class="toc-row"><span class="toc-num">7</span><span class="toc-title">Negative results</span><span class="toc-page">9</span></div>
+  <div class="toc-row"><span class="toc-num">8</span><span class="toc-title">Limitations and threats to validity</span><span class="toc-page">10</span></div>
+  <div class="toc-row"><span class="toc-num">9</span><span class="toc-title">AI use and independent verification</span><span class="toc-page">10</span></div>
+  <div class="toc-row"><span class="toc-num">10</span><span class="toc-title">Reproduction</span><span class="toc-page">11</span></div>
+  <div class="toc-row"><span class="toc-num">A</span><span class="toc-title">Case inventory</span><span class="toc-page">12</span></div>
+</div>
+</section>
 
-<h2 class="pb">1. Problem, constraints and what counts as a win</h2>
+<h2>1. Problem, constraints and what counts as a win</h2>
 
 <p>For tensors <code>q [B,H,Lq,D]</code>, <code>k [B,H,Lk,D]</code>,
 <code>v [B,H,Lk,Dv]</code>, an optional boolean or additive mask and a scalar
@@ -130,7 +307,7 @@ the documented interface (section 2); this turned a missing file into the
 strongest part of the submission, because every number in this report is
 produced by code in the repository.</p>
 
-<h2 class="pb">2. Measurement methodology</h2>
+<h2>2. Measurement methodology</h2>
 
 <p>Laptop timing noise is large enough to invent or destroy a 10 %
 improvement. On this machine, two consecutive runs of <em>identical</em> code
@@ -215,7 +392,7 @@ possible to float32 (fact i), restructure the softmax into in-place passes on
 one buffer (fact ii), and keep float64 <em>only</em> where fact i would destroy
 the answer (section 5).</p>
 
-<h2 class="pb">4. The optimisation, piece by piece</h2>
+<h2>4. The optimisation, piece by piece</h2>
 
 <h3>4.1 Precision placement: float64 until the row maximum is removed</h3>
 
@@ -316,7 +493,7 @@ size 128 was chosen by sweeping 16…1024; 64–256 are equivalent within noise 
 result is bit-identical to masking the full matrix, because the skipped terms
 contributed exactly zero.</p>
 
-<h2 class="pb">5. Numerical analysis: why float32 is not enough</h2>
+<h2>5. Numerical analysis: why float32 is not enough</h2>
 
 <h3>5.1 Error model</h3>
 <p>Let <code>s = alpha · q·k</code> be a logit. A float32 dot product of length
@@ -354,9 +531,12 @@ tolerance (a ratio &gt; 1 is a failure):</p>
 
 <h3>5.3 Result: the dtype is the bug, not the restructuring</h3>
 
-<table>
+<table class="compact">
 <caption class="cap">Table 3. Worst error in units of the allowed tolerance, 1 400 trials per implementation. A ratio above 1.0 is a failure. v1 changes only the dtype of the baseline; v2 is v1 plus the in-place restructuring of section 4.4.</caption>
+<thead>
 <tr><th>family</th><th class="n">candidate</th><th class="n">baseline</th><th class="n">v1 float32</th><th class="n">v2 float32+inplace</th></tr>
+</thead>
+<tbody>
 <tr><td>uniform</td><td class="n">0.0057</td><td class="n">0.0000</td><td class="n">1.6030 (6 fail)</td><td class="n">1.5997 (7 fail)</td></tr>
 <tr><td>saturating</td><td class="n">0.0053</td><td class="n">0.0000</td><td class="n">0.0053</td><td class="n">1.5259 (4 fail)</td></tr>
 <tr><td>ties</td><td class="n">0.0046</td><td class="n">0.0001</td><td class="n">0.6657</td><td class="n">0.7670</td></tr>
@@ -365,6 +545,7 @@ tolerance (a ratio &gt; 1 is a failure):</p>
 <tr><td>big_scale</td><td class="n">0.0032</td><td class="n">0.0000</td><td class="n">54.7282 (69 fail)</td><td class="n">67.5204 (64 fail)</td></tr>
 <tr><td>one_hot</td><td class="n">0.0060</td><td class="n">0.0000</td><td class="n">490.2917 (197 fail)</td><td class="n">490.2916 (197 fail)</td></tr>
 <tr><th>failures</th><th class="n">0 / 1400</th><th class="n">0 / 1400</th><th class="n">381 / 1400 (27 %)</th><th class="n">534 / 1400 (38 %)</th></tr>
+</tbody>
 </table>
 
 <p>Three observations.</p>
@@ -403,7 +584,7 @@ differences coexist. After that point every quantity is O(1) or smaller and
 float32 has ≥ 2 decimal digits of spare accuracy relative to the tolerance.
 </div>
 
-<h2 class="pb">6. Results</h2>
+<h2>6. Results</h2>
 
 <h3>6.1 Primary benchmark (4 threads)</h3>
 
@@ -470,7 +651,7 @@ entire distance between 3.9× and 2.5×. Causal blocking adds ~2–3 % on the
 geomean and 1.3× on the causal cases. Removing validation is within noise, so
 validation stays.</p>
 
-<h2 class="pb">7. Negative results</h2>
+<h2>7. Negative results</h2>
 
 <h3>7.1 Cache blocking of the softmax: no gain</h3>
 <p>At <code>Lq = Lk = 1024</code> the score matrix is 16 MiB, larger than the
@@ -523,7 +704,7 @@ help, because it removes work rather than reordering it.)</p>
   precisely because it is the weakest.</li>
 </ul>
 
-<h2 class="pb">9. AI use and independent verification</h2>
+<h2>9. AI use and independent verification</h2>
 
 <p>This project was carried out with an AI assistant (an LLM coding agent).
 This section states exactly what that means, because the selection process
@@ -586,7 +767,7 @@ loop. The oral-defence notes in <code>docs/oral-defense-zh.md</code> were
 drafted with the assistant and reviewed by the author during preparation; they
 are the test of whether the understanding is real.</p>
 
-<h2 class="pb">10. Reproduction</h2>
+<h2>10. Reproduction</h2>
 <pre><code>python -m venv .venv
 .venv/Scripts/pip install numpy==2.4.6
 
@@ -605,7 +786,7 @@ powershell -ExecutionPolicy Bypass -File reproduce.ps1</code></pre>
 and the power state, so a run on different hardware is identifiable rather than
 silently incomparable.</p>
 
-<h2 class="pb">Appendix A. Case inventory</h2>
+<h2>Appendix A. Case inventory</h2>
 <p><b>Correctness (35 cases).</b> Square and non-square shapes (Lq ≠ Lk), D =
 32/64/128, B·H = 1 and > 1, no mask / causal / boolean / additive, additive
 masks containing −inf, a mask that is entirely −inf and a Boolean mask that is

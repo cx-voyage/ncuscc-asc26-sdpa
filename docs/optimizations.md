@@ -225,9 +225,11 @@ cases (`experiments/scratch_causal_block.py`); 64–256 are equivalent within
 noise and 128 is the best compromise between wasted work in the diagonal block
 and BLAS efficiency.
 
-**Price:** none in accuracy — the result is bit-identical to masking the full
-matrix, because the skipped entries contributed exactly zero. **Gain:** 1.3× on
-causal cases, and the mask allocation for a `1024²` matrix disappears.
+**Price:** no accuracy cost at the tolerance level. The result is
+mathematically equivalent to masking the full matrix, because the skipped
+entries contributed exactly zero; the two paths can differ in the last
+float32 bit because the GEMM/`P·V` accumulation order changes. **Gain:** 1.3×
+on causal cases, and the mask allocation for a `1024²` matrix disappears.
 
 ---
 

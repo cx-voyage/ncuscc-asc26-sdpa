@@ -492,10 +492,12 @@ the keys past row <code>Lq−1</code> can never be attended at all: for
 computes 100 %, and that is where the 5.46× comes from. Block
 size 128 was chosen by sweeping 16…1024; 64–256 are equivalent within noise and
 128 balances wasted work in the diagonal block against BLAS efficiency. The
-result is bit-identical to masking the full matrix: every skipped entry has
-either <code>j &gt; i</code> (causal) or <code>j ≥ Lq</code> (past the last
-query row), so its mask value is <code>−inf</code> and its contribution is
-exactly zero.</p>
+result is mathematically equivalent to masking the full matrix: every skipped
+entry has either <code>j &gt; i</code> (causal) or <code>j ≥ Lq</code> (past
+the last query row), so its mask value is <code>−inf</code> and its
+contribution is exactly zero. The two paths can differ in the last float32 bit
+because the GEMM and <code>P·V</code> accumulation order changes, but that is
+far below the tolerance.</p>
 
 <div class="key">
 <b>What each optimisation buys — and what it costs.</b>
@@ -595,14 +597,8 @@ sum is a sum of numbers in <code>[0,1]</code>, so its relative error is
 loose because probabilities sum to one and errors cancel. The adversarial
 sweep, not this bound, supports the tail claim; switching the tail to float64
 changed the final error by less than 1 %. The argument has three levels: a
-typical-error model, an adversarial check over 1 400 trials, and a strict
-guarantee only for the float64 span.</p>
-
-<div class="key">
-<b>The rule.</b> Keep float64 from the product through the row maximum, where
-large magnitudes meet small differences; afterwards O(1) terms are safe in
-float32.
-</div>
+typical-error model, an adversarial check over 1 400 trials, and a much
+stronger bound only for the float64 span.</p>
 
 <h2>6. Results</h2>
 

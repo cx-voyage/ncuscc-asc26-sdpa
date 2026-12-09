@@ -228,8 +228,9 @@ and BLAS efficiency.
 **Price:** no accuracy cost at the tolerance level. The result is
 mathematically equivalent to masking the full matrix, because the skipped
 entries contributed exactly zero; the two paths can differ in the last
-float32 bit because the GEMM/`P·V` accumulation order changes. **Gain:** 1.3×
-on causal cases, and the mask allocation for a `1024²` matrix disappears.
+float32 bit because the GEMM/`P·V` accumulation order changes. **Gain:** up to
+1.28× on the largest causal case (`p_1024_causal`), about 2–3 % on the geomean,
+and the mask allocation for a `1024²` matrix disappears.
 
 ---
 
@@ -291,10 +292,11 @@ score matrix is touched five times instead of eight.
 
 * The implementation is NumPy only. It does not use multithreading of its own;
   all parallelism comes from BLAS, and therefore so does the scaling.
-* The 1.3× on `64×64×64` is a real limit, not a measurement artefact: at that
-  size the call is ~20 µs of NumPy dispatch and BLAS setup per matrix product,
-  eight of them, which dwarfs the 8 MFLOP of arithmetic. Both implementations
-  pay it; the baseline pays more, but the difference is bounded.
+* The 1.49× on `64×64×64` is a real limit, not a measurement artefact: at that
+  size the call is ~20 µs of NumPy dispatch and BLAS setup per batched GEMM
+  (two batched GEMMs, eight head-level calls across four heads), which dwarfs
+  the roughly 4 MFLOP of arithmetic. Both implementations pay it; the baseline
+  pays more, but the difference is bounded.
 * Run-to-run variation on this laptop is large (a full 12-case run moved between
   2.45× and 2.64× geomean on identical code). That is why the benchmark is
   paired and alternating rather than two separate runs.

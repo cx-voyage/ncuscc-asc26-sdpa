@@ -1,6 +1,6 @@
 {
   "schema": "ncuscc-sdpa-check/1",
-  "generated_utc": "2026-12-04T13:48:42Z",
+  "generated_utc": "2026-12-09T07:29:58Z",
   "implementations": [
     "candidate:sdpa"
   ],
@@ -23,6 +23,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -34,7 +35,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 9.7e-05
+          "elapsed_s": 0.0001,
+          "inputs_modified": false
         }
       }
     },
@@ -55,6 +57,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -66,7 +69,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000374
+          "elapsed_s": 0.000457,
+          "inputs_modified": false
         }
       }
     },
@@ -87,6 +91,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -98,7 +103,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000477
+          "elapsed_s": 0.000717,
+          "inputs_modified": false
         }
       }
     },
@@ -119,6 +125,7 @@
       "layout": "contiguous",
       "note": "Dv != D",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -130,7 +137,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000345
+          "elapsed_s": 0.000329,
+          "inputs_modified": false
         }
       }
     },
@@ -151,6 +159,7 @@
       "layout": "contiguous",
       "note": "D outside the public {32,64} set",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -162,7 +171,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000589
+          "elapsed_s": 0.000424,
+          "inputs_modified": false
         }
       }
     },
@@ -183,6 +193,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -194,7 +205,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000141
+          "elapsed_s": 0.000112,
+          "inputs_modified": false
         }
       }
     },
@@ -215,6 +227,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -226,7 +239,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 6.8e-05
+          "elapsed_s": 7.1e-05,
+          "inputs_modified": false
         }
       }
     },
@@ -247,6 +261,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -258,7 +273,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 6.4e-05
+          "elapsed_s": 6.6e-05,
+          "inputs_modified": false
         }
       }
     },
@@ -279,6 +295,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -290,7 +307,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000377
+          "elapsed_s": 0.000481,
+          "inputs_modified": false
         }
       }
     },
@@ -311,6 +329,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -322,7 +341,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000146
+          "elapsed_s": 0.00011,
+          "inputs_modified": false
         }
       }
     },
@@ -343,6 +363,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -354,7 +375,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000114
+          "elapsed_s": 0.000115,
+          "inputs_modified": false
         }
       }
     },
@@ -375,6 +397,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -386,7 +409,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 8.6e-05
+          "elapsed_s": 5.9e-05,
+          "inputs_modified": false
         }
       }
     },
@@ -407,6 +431,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -418,7 +443,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000406
+          "elapsed_s": 0.000437,
+          "inputs_modified": false
         }
       }
     },
@@ -439,6 +465,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -450,7 +477,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.00029
+          "elapsed_s": 0.000238,
+          "inputs_modified": false
         }
       }
     },
@@ -471,6 +499,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -482,7 +511,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000107
+          "elapsed_s": 0.000116,
+          "inputs_modified": false
         }
       }
     },
@@ -503,6 +533,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -514,7 +545,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 6.9e-05
+          "elapsed_s": 7e-05,
+          "inputs_modified": false
         }
       }
     },
@@ -535,6 +567,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -546,7 +579,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000327
+          "elapsed_s": 0.000455,
+          "inputs_modified": false
         }
       }
     },
@@ -567,6 +601,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -578,7 +613,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 8.9e-05
+          "elapsed_s": 0.000131,
+          "inputs_modified": false
         }
       }
     },
@@ -599,6 +635,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -610,7 +647,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000305
+          "elapsed_s": 0.000308,
+          "inputs_modified": false
         }
       }
     },
@@ -631,6 +669,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -642,7 +681,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000186
+          "elapsed_s": 0.000209,
+          "inputs_modified": false
         }
       }
     },
@@ -663,6 +703,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -674,7 +715,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 8.9e-05
+          "elapsed_s": 8.2e-05,
+          "inputs_modified": false
         }
       }
     },
@@ -695,6 +737,7 @@
       "layout": "contiguous",
       "note": "every entry blocked: all output rows must be exactly 0",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -706,7 +749,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000174
+          "elapsed_s": 7.8e-05,
+          "inputs_modified": false
         }
       }
     },
@@ -727,6 +771,7 @@
       "layout": "contiguous",
       "note": "every entry blocked via a Boolean mask",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -738,7 +783,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 8.4e-05
+          "elapsed_s": 7.2e-05,
+          "inputs_modified": false
         }
       }
     },
@@ -759,6 +805,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -770,7 +817,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000104
+          "elapsed_s": 9.7e-05,
+          "inputs_modified": false
         }
       }
     },
@@ -791,6 +839,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -802,7 +851,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 6.6e-05
+          "elapsed_s": 6.4e-05,
+          "inputs_modified": false
         }
       }
     },
@@ -823,6 +873,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -834,7 +885,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 5.3e-05
+          "elapsed_s": 5.4e-05,
+          "inputs_modified": false
         }
       }
     },
@@ -855,6 +907,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -866,7 +919,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 5.3e-05
+          "elapsed_s": 0.000233,
+          "inputs_modified": false
         }
       }
     },
@@ -887,6 +941,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -898,7 +953,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000101
+          "elapsed_s": 0.000164,
+          "inputs_modified": false
         }
       }
     },
@@ -919,6 +975,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -930,7 +987,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000165
+          "elapsed_s": 0.000203,
+          "inputs_modified": false
         }
       }
     },
@@ -951,6 +1009,7 @@
       "layout": "strided",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -962,7 +1021,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000394
+          "elapsed_s": 0.000212,
+          "inputs_modified": false
         }
       }
     },
@@ -983,6 +1043,7 @@
       "layout": "strided",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -994,7 +1055,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000169
+          "elapsed_s": 0.000123,
+          "inputs_modified": false
         }
       }
     },
@@ -1015,6 +1077,7 @@
       "layout": "contiguous",
       "note": "all |q|,|k| = 10",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -1026,7 +1089,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.001378
+          "elapsed_s": 0.001529,
+          "inputs_modified": false
         }
       }
     },
@@ -1047,6 +1111,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -1058,7 +1123,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000265
+          "elapsed_s": 0.000347,
+          "inputs_modified": false
         }
       }
     },
@@ -1079,6 +1145,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -1090,7 +1157,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000383
+          "elapsed_s": 0.000335,
+          "inputs_modified": false
         }
       }
     },
@@ -1111,6 +1179,7 @@
       "layout": "contiguous",
       "note": "",
       "inputs_modified": false,
+      "inputs_modified_by": [],
       "implementations": {
         "candidate:sdpa": {
           "ok": true,
@@ -1122,7 +1191,8 @@
           "shape_ok": true,
           "warnings": 0,
           "warning_messages": [],
-          "elapsed_s": 0.000478
+          "elapsed_s": 0.000438,
+          "inputs_modified": false
         }
       }
     }

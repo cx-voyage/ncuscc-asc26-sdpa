@@ -32,6 +32,14 @@ def _fingerprint(arrays):
     return [np.array(a, copy=True) for a in arrays]
 
 
+def _tracked_arrays(inputs):
+    """Every array-like argument that the operator must leave unchanged."""
+    arrays = [inputs["q"], inputs["k"], inputs["v"]]
+    if inputs["attn_mask"] is not None:
+        arrays.append(inputs["attn_mask"])
+    return arrays
+
+
 def run(implementation_specs, case_names=None, verbose=True):
     cases = (
         correctness_cases() if not case_names else subset(case_names)
@@ -41,22 +49,26 @@ def run(implementation_specs, case_names=None, verbose=True):
     results = []
     all_ok = True
     for case in cases:
-        inputs = make_inputs(case)
-        q, k, v = inputs["q"], inputs["k"], inputs["v"]
-        reference = sdpa_ref(**inputs)
+        # The reference is computed from one pristine input set.  Each
+        # implementation then gets its own freshly generated, bit-identical
+        # copy, so one implementation cannot contaminate the next one.
+        base_inputs = make_inputs(case)
+        reference = sdpa_ref(**base_inputs)
 
-        before = _fingerprint([q, k, v])
         per_impl = {}
+        inputs_modified_by = []
         for spec, fn in impls.items():
+            inputs = make_inputs(case)
+            before = _fingerprint(_tracked_arrays(inputs))
             # a warning is information, not a failure, but it must be visible
             with warnings.catch_warnings(record=True) as caught:
                 warnings.simplefilter("always")
                 started = time.perf_counter()
                 try:
                     actual = fn(
-                        q,
-                        k,
-                        v,
+                        inputs["q"],
+                        inputs["k"],
+                        inputs["v"],
                         attn_mask=inputs["attn_mask"],
                         is_causal=inputs["is_causal"],
                         scale=inputs["scale"],
@@ -77,17 +89,19 @@ def run(implementation_specs, case_names=None, verbose=True):
             stats["warnings"] = len(caught)
             stats["warning_messages"] = sorted({str(w.message)[:120] for w in caught})[:3]
             stats["elapsed_s"] = round(elapsed, 6)
-            per_impl[spec] = stats
-            all_ok = all_ok and stats["ok"]
 
-        mutated = [
-            not np.array_equal(b, a) for b, a in zip(before, [q, k, v])
-        ]
-        if any(mutated):
-            all_ok = False
-            for stats in per_impl.values():
+            mutated = [
+                not np.array_equal(b, a)
+                for b, a in zip(before, _tracked_arrays(inputs))
+            ]
+            stats["inputs_modified"] = any(mutated)
+            if stats["inputs_modified"]:
                 stats["ok"] = False
                 stats["reason"] = "operator modified its inputs"
+                inputs_modified_by.append(spec)
+
+            per_impl[spec] = stats
+            all_ok = all_ok and stats["ok"]
 
         results.append(
             {
@@ -102,7 +116,8 @@ def run(implementation_specs, case_names=None, verbose=True):
                 "generator": case.generator,
                 "layout": case.layout,
                 "note": case.note,
-                "inputs_modified": any(mutated),
+                "inputs_modified": bool(inputs_modified_by),
+                "inputs_modified_by": inputs_modified_by,
                 "implementations": per_impl,
             }
         )

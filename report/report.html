@@ -187,6 +187,8 @@
     border-left: 4px solid #2f8f5b; background: #f3f9f5;
     border-radius: 0 4px 4px 0; padding: .7em .9em; margin: .8em 0; font-size: .95rem;
   }
+  ul.ledger { margin: .35em 0 0 1.15em; padding: 0; }
+  ul.ledger li { margin: .18em 0; font-size: .92rem; line-height: 1.45; }
   .warn {
     border-left: 4px solid #b4552f; background: #fbf4f0;
     border-radius: 0 4px 4px 0; padding: .7em .9em; margin: .8em 0; font-size: .95rem;
@@ -493,6 +495,16 @@ size 128 was chosen by sweeping 16…1024; 64–256 are equivalent within noise 
 result is bit-identical to masking the full matrix, because the skipped terms
 contributed exactly zero.</p>
 
+<div class="key">
+<b>What each optimisation buys — and what it costs.</b>
+<ul class="ledger">
+<li><b>Mixed precision.</b> Buys the sgemm/exp win; costs a float64 <code>QKᵀ</code> and the max/subtract pass.</li>
+<li><b>In-place softmax.</b> Buys fewer allocations and memory passes; costs a less obvious, stateful pipeline.</li>
+<li><b>Scale folded into Q.</b> Buys 16× fewer scaling multiplies; costs one <code>Q</code> cast/copy.</li>
+<li><b>Causal blocking.</b> Buys skipped upper-triangle work; costs block scheduling and a diagonal guard.</li>
+</ul>
+</div>
+
 <h2>5. Numerical analysis: why float32 is not enough</h2>
 
 <h3>5.1 Error model</h3>
@@ -733,7 +745,8 @@ includes an AI-free oral defence.</p>
   <li><b>Correctness is not self-referential.</b> The reference in
   <code>sdpa_bench/reference.py</code> is an independent float64
   implementation written from the specification, not a copy of the baseline;
-  the checker also asserts that no input array is modified.</li>
+  each implementation receives a fresh, bit-identical input set, and the
+  checker asserts that no input array — Q, K, V or the mask — is modified.</li>
   <li><b>The measurement protocol is enforced in code</b>, not described in
   prose: alternation, warm-ups, fresh inputs, re-verification of every timed
   call and metadata capture are all in <code>sdpa_bench/benchmark.py</code>.</li>

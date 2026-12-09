@@ -576,15 +576,15 @@ includes an AI-free oral defence.</p>
 <h3>9.4 How the author independently verifies it</h3>
 <p>The author's own work on this submission is (i) re-running the full pipeline
 from a clean shell and confirming the reported numbers within the stated ±3 %
-noise, (ii) re-deriving the error model of section 5.1 by hand and checking the
-predicted failure families against Table 3, (iii) writing the causal branch of
-<code>candidate.py</code> from the specification and confirming that the result
-is bit-identical to the full-masked path, and (iv) being able to explain, and
+noise, (ii) checking the error model of section 5.1 against the predicted
+failure families in Table 3, (iii) walking through the causal branch line by
+line and modifying it live (the block size and the key prefix) while checking
+the output against the full-masked path, and (iv) being able to explain, and
 modify live, every part of <code>candidate.py</code>: the precision split, the
 fully-masked-row guard, the fused cast, the mask validation and the causal
-loop. The oral-defence notes in <code>docs/oral-defense-zh.md</code> are the
-author's, in his own words, and are the test of whether the understanding is
-real.</p>
+loop. The oral-defence notes in <code>docs/oral-defense-zh.md</code> were
+drafted with the assistant and reviewed by the author during preparation; they
+are the test of whether the understanding is real.</p>
 
 <h2 class="pb">10. Reproduction</h2>
 <pre><code>python -m venv .venv

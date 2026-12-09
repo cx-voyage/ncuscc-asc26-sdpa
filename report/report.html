@@ -529,7 +529,7 @@ between a typical-error estimate and a worst-case bound. A probability ratio
 of two keys with logits differing by <code>δs</code> changes by
 <code>e^δs − 1 ≈ δs</code>, which for near-ties is enough to move mass between
 them. The second, larger effect is storage: a logit of magnitude 12 800 has a
-float32 spacing of <code>2¹³ · 2⁻²⁴ ≈ 1e-3</code>, so two near-ties at that
+float32 spacing of <code>2¹³ · 2⁻²³ ≈ 1e-3</code>, so two near-ties at that
 magnitude cannot even be <em>represented</em> as distinct numbers.</p>
 
 <p>These are independent: fixing the accumulation (float64 dot product) still

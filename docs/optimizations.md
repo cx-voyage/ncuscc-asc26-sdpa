@@ -73,7 +73,7 @@ by recomputing only the product in float64 while leaving everything else in
 float32: the error collapses by a factor of ~10 (`experiments/scratch_diagnose.py`).
 
 **(b) the *storage* of the logit.** Even with an exact product, storing
-`S ≈ 1e4` in float32 gives a spacing of 1e‑3 (2^13 × 2^-24). The near-one-hot
+`S ≈ 1e4` in float32 gives a spacing of 1e‑3 (2^13 × 2^-23). The near-one-hot
 family builds logits of 12 800 whose differences are ~0.16, so three quarters of
 the difference survives — not enough. The fix is not a wider *store*, it is to
 **subtract the row maximum before storing**: softmax only needs differences, and
